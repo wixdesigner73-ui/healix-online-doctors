@@ -77,10 +77,10 @@ nav.main-nav a.active::after{content:'';position:absolute;left:0;bottom:-2px;wid
 
 /* ===== Hero ===== */
 .hero{position:relative;min-height:460px;display:flex;align-items:center;color:var(--white);background-size:cover;background-position:center;}
-.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(63,42,107,0.9),rgba(63,42,107,0.6));}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(26,19,41,0.93),rgba(26,19,41,0.8));}
 .hero .container{position:relative;z-index:2;text-align:center;}
-.hero h1{color:var(--white);font-size:2.8rem;margin-bottom:14px;}
-.breadcrumb{opacity:0.9;font-size:0.95rem;}
+.hero h1{color:var(--white);font-size:2.8rem;margin-bottom:14px;text-shadow:0 2px 16px rgba(0,0,0,0.4);}
+.breadcrumb{opacity:0.95;font-size:0.95rem;text-shadow:0 1px 8px rgba(0,0,0,0.4);}
 .breadcrumb a{color:var(--accent);font-weight:600;}
 
 .hero.home{min-height:0;text-align:left;background:none;padding:70px 0 0;overflow:hidden;}
@@ -333,28 +333,69 @@ footer ul li a:hover{color:var(--accent);}
 }
 
 /* ===== Responsive ===== */
-@media (max-width:991px){
-  .hero-grid,.mission-panel,.consult-band,.grid-2{grid-template-columns:1fr;}
-  .grid-4,.grid-6,.grid-3{grid-template-columns:repeat(2,1fr);}
-  .finder-band{grid-template-columns:1fr;}
-  .footer-grid{grid-template-columns:1fr 1fr;}
-  .timeline{grid-template-columns:repeat(2,1fr);}
-  .floating-card{display:none;}
-  .contact-grid{grid-template-columns:1fr;}
-}
-@media (max-width:768px){
+@media (max-width:1100px){
+  /* Full desktop nav + CTA button no longer fit beside the logo at tablet
+     widths; switch to the hamburger drawer here instead of at 768px so
+     nothing overflows the container and gets clipped by overflow-x:hidden. */
   nav.main-nav{
     position:fixed;top:0;right:-280px;width:280px;height:100vh;background:var(--white);
     flex-direction:column;padding:100px 30px;transition:right .3s ease;box-shadow:-10px 0 30px rgba(0,0,0,0.1);
+    z-index:1000;overflow-y:auto;
   }
   nav.main-nav.open{right:0;}
   nav.main-nav ul{flex-direction:column;align-items:flex-start;gap:22px;}
   .nav-toggle{display:flex;}
   .header-actions .btn{display:none;}
+}
+@media (max-width:991px){
+  .section{padding:64px 0;}
+  .section-sm{padding:44px 0;}
+  .hero-grid,.mission-panel,.consult-band,.grid-2{grid-template-columns:1fr;}
+  .grid-4,.grid-6,.grid-3{grid-template-columns:repeat(2,1fr);}
+  .finder-band{grid-template-columns:1fr;padding:30px;margin-top:40px;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .timeline{grid-template-columns:repeat(2,1fr);}
+  .hero-img-wrap{display:flex;flex-direction:column;gap:14px;}
+  .floating-card{position:static;width:fit-content;}
+  .floating-card.bottom{align-self:flex-end;}
+  .contact-grid{grid-template-columns:1fr;}
+  .hero-img-wrap .main-img img{height:340px;}
+  .hero.home{padding-top:46px;}
+  .consult-band img{height:220px;}
+  .mission-panel .img-wrap,.mission-panel .img-wrap img{min-height:260px;}
+}
+@media (max-width:768px){
   .grid-4,.grid-6,.grid-3,.footer-grid,.timeline{grid-template-columns:1fr;}
+  .hero{min-height:360px;}
   .hero h1,.hero.home h1{font-size:2rem;}
+  .hero.home h1{font-size:2.1rem;}
   .section-head{flex-direction:column;align-items:flex-start;}
+  .section-head h2{font-size:1.7rem;}
   .form-row{grid-template-columns:1fr;}
   .app-band{flex-direction:column;text-align:center;}
-  .mission-panel .content,.consult-band .content{padding:34px;}
+  .mission-panel .content,.consult-band .content{padding:30px;}
+  .hero-stats{gap:22px;}
+  .finder-search{flex-wrap:wrap;}
+  .finder-search .btn{width:100%;justify-content:center;}
+  .main-header .container{padding:14px 0;}
+}
+@media (max-width:480px){
+  .container{width:94%;}
+  .section{padding:48px 0;}
+  .section-sm{padding:32px 0;}
+  .logo{font-size:1.2rem;gap:8px;}
+  .logo .logo-icon{width:36px;height:36px;font-size:1rem;}
+  .logo small{display:none;}
+  .hero.home h1{font-size:1.75rem;}
+  .hero h1{font-size:1.6rem;}
+  .hero{min-height:300px;}
+  .eyebrow{font-size:0.7rem;padding:5px 12px;}
+  .hero-buttons .btn,.btn{width:100%;justify-content:center;}
+  .hero-buttons{flex-direction:column;}
+  .finder-band{padding:22px;}
+  .finder-icons{grid-template-columns:repeat(2,1fr);}
+  .mission-panel .content,.consult-band .content{padding:24px;}
+  .app-band{padding:32px 24px;}
+  .exp-badge{width:100px;height:100px;}
+  .exp-badge .num{font-size:1.5rem;}
 }
